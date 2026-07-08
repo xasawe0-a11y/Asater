@@ -1,0 +1,2786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أساطير الغابة - تسجيل ودخول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=Cairo:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== STYLES MAIN ====== */
+  :root {
+    --bg-0: #120a24;
+    --bg-1: #1c1140;
+    --bg-2: #2a1a55;
+    --gold: #f5c451;
+    --gold-soft: #ffe9b0;
+    --panel-border: rgba(245, 196, 81, 0.25);
+    --text-main: #f4efff;
+    --text-dim: #b8aede;
+    --ruby: #ff4d6d;
+    --emerald: #3ddc97;
+    --sapphire: #4d9dff;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    font-size: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 50% -10%, #3a2470 0%, transparent 55%),
+      radial-gradient(circle at 90% 100%, #1a3a5c 0%, transparent 45%),
+      linear-gradient(160deg, var(--bg-0), var(--bg-1) 55%, var(--bg-0));
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    padding: 18px 12px 60px;
+  }
+
+  /* ====== AUTH OVERLAY ====== */
+  .auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 4, 20, 0.92);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .auth-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.98);
+  }
+
+  .auth-container {
+    width: 100%;
+    max-width: 480px;
+    animation: fadeInUp 0.6s ease;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .auth-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(245, 196, 81, 0.25);
+    border-radius: 28px;
+    padding: 40px 32px 36px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .auth-header .logo {
+    font-family: 'Changa', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    background: linear-gradient(90deg, #ffe9b0, #f5c451 45%, #ffb347);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .auth-header .logo span {
+    font-size: 2.2rem;
+  }
+
+  .auth-header .subtitle {
+    color: #b8aede;
+    font-size: 0.95rem;
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+  }
+
+  .auth-divider::before,
+  .auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    color: #d4cbf0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f4efff;
+    font-size: 1rem;
+    font-family: 'Cairo', sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+  }
+
+  .form-group input:focus {
+    border-color: #f5c451;
+    box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.15);
+  }
+
+  .form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  .form-group .input-icon {
+    position: relative;
+  }
+
+  .form-group .input-icon .icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .form-group .input-icon input {
+    padding-right: 48px;
+  }
+
+  .btn-auth {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Changa', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    color: #1a0f2e;
+    background: linear-gradient(160deg, #ffd966, #f5a623 50%, #d4891b);
+    box-shadow: 0 4px 0 #a06d15, 0 8px 24px rgba(245, 196, 81, 0.3);
+    margin-top: 8px;
+  }
+
+  .btn-auth:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #a06d15, 0 12px 32px rgba(245, 196, 81, 0.4);
+  }
+
+  .btn-auth:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #a06d15;
+  }
+
+  .btn-auth:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .btn-auth-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #d4cbf0;
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 10px;
+  }
+
+  .btn-auth-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+    transform: translateY(-2px);
+  }
+
+  .auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.85rem;
+  }
+
+  .auth-footer a {
+    color: #f5c451;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .auth-footer a:hover {
+    color: #ffd966;
+  }
+
+  .auth-error {
+    background: rgba(255, 77, 109, 0.12);
+    border: 1px solid rgba(255, 77, 109, 0.25);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #ff4d6d;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  .auth-error.show {
+    display: block;
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-6px);
+    }
+    75% {
+      transform: translateX(6px);
+    }
+  }
+
+  .auth-success {
+    background: rgba(61, 220, 151, 0.12);
+    border: 1px solid rgba(61, 220, 151, 0.25);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #3ddc97;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  .auth-success.show {
+    display: block;
+  }
+
+  .password-toggle {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+
+  .password-toggle:hover {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .form-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .form-row .form-group {
+    flex: 1;
+  }
+
+  .demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(61, 220, 151, 0.15);
+    border: 1px solid rgba(61, 220, 151, 0.25);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: 0.75rem;
+    color: #3ddc97;
+  }
+
+  @media (max-width: 520px) {
+    .auth-card {
+      padding: 28px 20px 28px;
+      border-radius: 20px;
+    }
+    .form-row {
+      flex-direction: column;
+      gap: 0;
+    }
+    .auth-header .logo {
+      font-size: 1.6rem;
+    }
+  }
+
+  /* ====== GAME APP ====== */
+  .app {
+    width: 100%;
+    max-width: 1180px;
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .app.show {
+    display: flex;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(6px);
+    flex-wrap: wrap;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-family: 'Changa', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+    margin: 0;
+    background: linear-gradient(90deg, var(--gold-soft), var(--gold) 45%, #ffb347);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 0.5px;
+  }
+
+  .balance {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--panel-border);
+    padding: 9px 18px;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+
+  .balance .gem {
+    font-size: 1.3rem;
+    filter: drop-shadow(0 0 6px rgba(245, 196, 81, 0.7));
+  }
+  .balance span.num {
+    color: var(--gold-soft);
+  }
+
+  .btn-recharge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 22px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Changa', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #1a0f2e;
+    background: linear-gradient(160deg, #ffd966, #f5a623 50%, #d4891b);
+    box-shadow: 0 3px 0 #a06d15, 0 6px 16px rgba(245, 196, 81, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    text-decoration: none;
+  }
+
+  .btn-recharge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 #a06d15, 0 10px 24px rgba(245, 196, 81, 0.5);
+  }
+
+  .btn-recharge:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #a06d15;
+  }
+
+  .btn-recharge:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-dim);
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+
+  .btn-logout:hover {
+    background: rgba(255, 77, 109, 0.15);
+    color: var(--ruby);
+    border-color: rgba(255, 77, 109, 0.3);
+  }
+
+  .user-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px 6px 12px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.9rem;
+  }
+
+  .user-badge .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #d4891b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: #1a0f2e;
+    font-weight: 800;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  @media (max-width: 880px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wheel-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    padding: 22px 16px 26px;
+    position: relative;
+  }
+
+  .status-line {
+    font-family: 'Changa', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--gold-soft);
+    min-height: 1.4em;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(245, 196, 81, 0.35);
+  }
+
+  .wheel-wrap {
+    position: relative;
+    width: min(420px, 82vw);
+    aspect-ratio: 1/1;
+  }
+
+  .pointer {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 30px solid var(--gold);
+    filter: drop-shadow(0 0 10px rgba(245, 196, 81, 0.9));
+    z-index: 5;
+  }
+
+  .pointer::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: -9px;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle at 35% 30%, #fff8dd, var(--gold) 60%, #a9781f);
+    border-radius: 4px;
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(245, 196, 81, 0.8);
+  }
+
+  .wheel-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--gold) 0 2%, #7a5a20 2% 4%, var(--gold) 4% 6%, #7a5a20 6% 8%, var(--gold) 8% 10%, #7a5a20 10% 12%, var(--gold) 12% 100%);
+    padding: 9px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4), 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .wheel-svg-holder {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #150b2b;
+  }
+
+  #wheelSvg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+
+  .hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 23%;
+    height: 23%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe9b0, var(--gold) 55%, #8a611c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    box-shadow: 0 0 20px rgba(245, 196, 81, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.6), inset 0 -4px 10px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    border: 3px solid #fff6da33;
+    transition: transform 0.15s ease;
+    user-select: none;
+    text-align: center;
+    line-height: 1.05;
+  }
+
+  .hub:active {
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  .hub .hub-label {
+    font-family: 'Changa', sans-serif;
+    font-weight: 800;
+    color: #2a1a05;
+    font-size: clamp(0.75rem, 2.4vw, 1rem);
+  }
+  .hub .hub-count {
+    font-family: 'Changa', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: #2a1a05;
+  }
+
+  .total-bet-line {
+    font-weight: 700;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+  .total-bet-line b {
+    color: var(--gold-soft);
+  }
+
+  .bet-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+  }
+
+  .section-title {
+    font-family: 'Changa', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    border: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 100px;
+    font-family: 'Changa', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #2a1a05;
+    background: linear-gradient(160deg, #fff3d0, var(--gold) 60%, #c9932e);
+    box-shadow: 0 3px 0 #8a611c, 0 6px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .chip:hover {
+    transform: translateY(-2px);
+  }
+  .chip:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #8a611c;
+  }
+  .chip.selected {
+    background: linear-gradient(160deg, #d8fff0, var(--emerald) 55%, #1e8f66);
+    box-shadow: 0 3px 0 #12603f, 0 0 14px rgba(61, 220, 151, 0.8);
+    color: #082a1c;
+  }
+
+  .animals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .animals-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .animal-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    overflow: hidden;
+  }
+
+  .animal-card:hover {
+    transform: translateY(-2px);
+  }
+  .animal-card:active {
+    transform: translateY(0px) scale(0.98);
+  }
+  .animal-card .emoji {
+    font-size: 1.9rem;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.4));
+  }
+  .animal-card .info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+  }
+  .animal-card .name {
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+  .animal-card .mult {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .animal-card .bet-amt {
+    font-family: 'Changa', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--gold-soft);
+    min-width: 56px;
+    text-align: left;
+  }
+  .animal-card.has-bet {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold) inset, 0 0 16px rgba(245, 196, 81, 0.35);
+  }
+  .animal-card.win-flash {
+    animation: winFlash 1s ease-in-out infinite;
+  }
+
+  @keyframes winFlash {
+    0%,
+    100% {
+      box-shadow: 0 0 0 1px var(--gold) inset, 0 0 10px rgba(245, 196, 81, 0.35);
+    }
+    50% {
+      box-shadow: 0 0 0 2px var(--gold) inset, 0 0 34px rgba(245, 196, 81, 0.9);
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 13px 18px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Changa', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn.primary {
+    color: #241305;
+    background: linear-gradient(160deg, #fff3d0, var(--gold) 55%, #c9932e);
+    box-shadow: 0 4px 0 #8a611c, 0 10px 18px rgba(245, 196, 81, 0.25);
+  }
+  .btn.primary:disabled {
+    filter: grayscale(0.5) brightness(0.7);
+    cursor: not-allowed;
+  }
+  .btn.secondary {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .btn.secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .result-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 4, 20, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .result-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .result-card {
+    background: linear-gradient(160deg, #241546, #150c2a);
+    border: 1px solid var(--panel-border);
+    border-radius: 26px;
+    padding: 34px 30px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(245, 196, 81, 0.25);
+    transform: scale(0.85);
+    transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  .result-overlay.show .result-card {
+    transform: scale(1);
+  }
+  .result-card .big-emoji {
+    font-size: 4.2rem;
+    filter: drop-shadow(0 0 18px rgba(245, 196, 81, 0.7));
+  }
+  .result-card h2 {
+    font-family: 'Changa', sans-serif;
+    margin: 6px 0 2px;
+    color: var(--gold-soft);
+  }
+  .result-card .mult-tag {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+  .result-card .payout {
+    font-family: 'Changa', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 10px 0 18px;
+  }
+  .result-card .payout.win {
+    color: var(--emerald);
+    text-shadow: 0 0 16px rgba(61, 220, 151, 0.6);
+  }
+  .result-card .payout.lose {
+    color: var(--text-dim);
+  }
+
+  footer.disclaimer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    padding-top: 6px;
+    line-height: 1.6;
+  }
+
+  .jewel-particle {
+    position: fixed;
+    top: -30px;
+    font-size: 1.4rem;
+    z-index: 60;
+    pointer-events: none;
+    animation: jewelFall linear forwards;
+  }
+
+  @keyframes jewelFall {
+    to {
+      transform: translateY(110vh) rotate(540deg);
+      opacity: 0.3;
+    }
+  }
+
+  /* ====== ADMIN PANEL ====== */
+  .admin-panel {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .admin-panel.show {
+    display: flex;
+  }
+
+  .admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 22px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(6px);
+    flex-wrap: wrap;
+  }
+
+  .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    text-align: center;
+  }
+
+  .stat-card .number {
+    font-family: 'Changa', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold-soft);
+  }
+
+  .stat-card .label {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  .admin-table-wrap {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    overflow-x: auto;
+  }
+
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .admin-table th {
+    text-align: right;
+    padding: 12px 14px;
+    color: var(--gold-soft);
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: 'Changa', sans-serif;
+  }
+
+  .admin-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+  }
+
+  .admin-table tr:hover td {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .admin-table .role-badge {
+    padding: 2px 12px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .admin-table .role-badge.admin {
+    background: rgba(245, 196, 81, 0.2);
+    color: var(--gold);
+  }
+
+  .admin-table .role-badge.player {
+    background: rgba(61, 220, 151, 0.15);
+    color: var(--emerald);
+  }
+
+  .admin-table .role-badge.guest {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-dim);
+  }
+
+  .admin-actions-btn {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .admin-actions-btn button {
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+  }
+
+  .admin-actions-btn button:hover {
+    transform: translateY(-2px);
+  }
+  .admin-actions-btn button:active {
+    transform: scale(0.97);
+  }
+
+  .admin-actions-btn .btn-add {
+    background: linear-gradient(160deg, #d8fff0, var(--emerald) 55%, #1e8f66);
+    color: #082a1c;
+    box-shadow: 0 3px 0 #12603f;
+  }
+
+  .admin-actions-btn .btn-reset {
+    background: linear-gradient(160deg, #ffd6d6, var(--ruby) 55%, #b32d4a);
+    color: #fff;
+    box-shadow: 0 3px 0 #8a1a2e;
+  }
+
+  .admin-actions-btn .btn-refresh {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* ====== RECHARGE OVERLAY ====== */
+  .recharge-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    padding: 20px;
+  }
+
+  .recharge-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .recharge-overlay .phone {
+    width: 100%;
+    max-width: 440px;
+    max-height: 95vh;
+    overflow-y: auto;
+    background: #F3F6FB;
+    border-radius: 28px;
+    padding: 24px 20px 30px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s cubic-bezier(.34, 1.56, .64, 1);
+    scrollbar-width: thin;
+    position: relative;
+    color: #1B2340;
+  }
+
+  .recharge-overlay.show .phone {
+    transform: scale(1) translateY(0);
+  }
+
+  .recharge-overlay .close-recharge {
+    position: sticky;
+    top: 0;
+    right: 0;
+    float: left;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.08);
+    font-size: 22px;
+    cursor: pointer;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 5;
+  }
+
+  .recharge-overlay .close-recharge:hover {
+    background: rgba(0, 0, 0, 0.15);
+  }
+
+  .recharge-overlay .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .recharge-overlay .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #4ECDC4, #6C7CE0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .recharge-overlay .brand-name {
+    font-family: 'Almarai', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    color: #1D2A46;
+  }
+
+  .recharge-overlay .tabs {
+    display: flex;
+    background: #E7EBF4;
+    border-radius: 14px;
+    padding: 5px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+
+  .recharge-overlay .tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-family: 'Almarai', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #6C7488;
+    cursor: pointer;
+    z-index: 1;
+    transition: color .25s ease;
+    user-select: none;
+  }
+
+  .recharge-overlay .tab.active {
+    color: #fff;
+  }
+
+  .recharge-overlay .tab-glider {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    width: calc(50% - 5px);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2C3E66, #1D2A46);
+    transition: transform .28s cubic-bezier(.65, 0, .35, 1);
+  }
+
+  .recharge-overlay .tab-glider.right {
+    transform: translateX(calc(100% + 0px));
+  }
+
+  .recharge-overlay .card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px 18px 20px;
+    box-shadow: 0 8px 25px -10px rgba(29, 42, 70, .15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .recharge-overlay .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4ECDC4, #6C7CE0);
+  }
+
+  .recharge-overlay .section-title {
+    font-family: 'Almarai', sans-serif;
+    font-weight: 800;
+    font-size: 17px;
+    margin: 2px 0 2px;
+    color: #1B2340;
+  }
+
+  .recharge-overlay .section-sub {
+    font-size: 13px;
+    color: #6C7488;
+    margin: 0 0 14px;
+    line-height: 1.7;
+  }
+
+  .recharge-overlay .steps {
+    counter-reset: step;
+    padding: 0;
+    margin: 0 0 16px;
+    list-style: none;
+  }
+
+  .recharge-overlay .steps li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1B2340;
+    margin-bottom: 10px;
+  }
+
+  .recharge-overlay .steps li b {
+    color: #1D2A46;
+  }
+  .recharge-overlay .step-num {
+    counter-increment: step;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FDF3E3;
+    color: #B87A1E;
+    font-weight: 800;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Almarai', sans-serif;
+  }
+
+  .recharge-overlay .step-num::before {
+    content: counter(step);
+  }
+
+  .recharge-overlay .code-box {
+    background: linear-gradient(180deg, #FBFCFE, #F1F5FB);
+    border: 1px solid #E4E9F2;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    text-align: center;
+    position: relative;
+  }
+
+  .recharge-overlay .code-box .label {
+    font-family: 'Almarai', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #1D2A46;
+    margin-bottom: 6px;
+  }
+
+  .recharge-overlay .code-box .code-value {
+    font-family: 'Courier New', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2C3E66;
+    letter-spacing: 2px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 10px;
+    display: inline-block;
+    border: 1px dashed #ddd;
+    direction: ltr;
+  }
+
+  .recharge-overlay .code-box .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 100px;
+    background: linear-gradient(135deg, #2C3E66, #1D2A46);
+    color: #fff;
+    font-family: 'Almarai', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+
+  .recharge-overlay .code-box .copy-btn:hover {
+    transform: scale(1.04);
+  }
+  .recharge-overlay .code-box .copy-btn:active {
+    transform: scale(0.95);
+  }
+  .recharge-overlay .code-box .copy-btn.copied {
+    background: linear-gradient(135deg, #4ECDC4, #3BA89F);
+  }
+  .recharge-overlay .code-box .copy-feedback {
+    display: block;
+    font-size: 12px;
+    color: #4ECDC4;
+    margin-top: 6px;
+    min-height: 1.2em;
+  }
+
+  .recharge-overlay .field {
+    margin-bottom: 14px;
+  }
+  .recharge-overlay .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1D2A46;
+    margin-bottom: 6px;
+    font-family: 'Almarai', sans-serif;
+  }
+
+  .recharge-overlay .amount-wrap {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #E4E9F2;
+    border-radius: 12px;
+    background: #FBFCFE;
+    padding: 0 4px 0 12px;
+    transition: border-color .2s;
+  }
+
+  .recharge-overlay .amount-wrap:focus-within {
+    border-color: #6C7CE0;
+  }
+  .recharge-overlay .amount-wrap input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 12px 8px;
+    font-size: 15px;
+    font-family: 'Tajawal', sans-serif;
+    color: #1B2340;
+    direction: ltr;
+    text-align: right;
+  }
+  .recharge-overlay .amount-wrap .unit {
+    font-size: 12px;
+    color: #6C7488;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .recharge-overlay .upload-box {
+    border: 1.5px dashed #E4E9F2;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: #FBFCFE;
+    transition: border-color .2s, background .2s;
+  }
+
+  .recharge-overlay .upload-box:hover {
+    border-color: #6C7CE0;
+    background: #F6F8FE;
+  }
+  .recharge-overlay .upload-box.has-file {
+    border-style: solid;
+    border-color: #4ECDC4;
+  }
+  .recharge-overlay .upload-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #FDF3E3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .recharge-overlay .upload-text {
+    font-size: 12.5px;
+  }
+  .recharge-overlay .upload-text .main {
+    font-weight: 700;
+    color: #1D2A46;
+    font-family: 'Almarai', sans-serif;
+  }
+  .recharge-overlay .upload-text .sub {
+    color: #6C7488;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+  .recharge-overlay input[type=file] {
+    display: none;
+  }
+
+  .recharge-overlay .btn-r {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'Almarai', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: transform .12s ease, box-shadow .2s ease;
+    box-shadow: 0 8px 18px -6px rgba(44, 62, 102, .4);
+  }
+
+  .recharge-overlay .btn-r:active {
+    transform: scale(.97);
+  }
+  .recharge-overlay .btn-recharge {
+    background: linear-gradient(135deg, #2C3E66, #1D2A46);
+  }
+  .recharge-overlay .btn-withdraw {
+    background: linear-gradient(135deg, #3B4C7A, #1D2A46);
+  }
+
+  .recharge-overlay .notice {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #FDF3E3;
+    border: 1px solid #F2D9AE;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8A5A15;
+  }
+
+  .recharge-overlay .status-msg {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #EAF7F1;
+    border: 1px solid #BFE6D2;
+    color: #1F7A4D;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Almarai', sans-serif;
+  }
+
+  .recharge-overlay .status-msg.show {
+    display: block;
+  }
+  .recharge-overlay .status-msg.error {
+    background: #FDE8E8;
+    border: 1px solid #F5C6C6;
+    color: #C0392B;
+  }
+
+  .recharge-overlay .panel {
+    display: none;
+  }
+  .recharge-overlay .panel.active {
+    display: block;
+  }
+
+  @media (max-width: 500px) {
+    .recharge-overlay .phone {
+      padding: 16px 14px 20px;
+      border-radius: 20px;
+    }
+    .recharge-overlay .code-box .code-value {
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ====== AUTH OVERLAY ====== -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-container">
+      <div class="auth-card">
+
+        <div class="auth-header">
+          <div class="logo">
+            <span>🌿</span> أساطير الغابة
+          </div>
+          <p class="subtitle" id="authSubtitle">سجل الدخول للمغامرة في الغابة</p>
+        </div>
+
+        <div class="auth-error" id="authError"></div>
+        <div class="auth-success" id="authSuccess"></div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="loginUsername">اسم المستخدم</label>
+            <div class="input-icon">
+              <span class="icon">👤</span>
+              <input type="text" id="loginUsername" placeholder="أدخل اسم المستخدم" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">كلمة المرور</label>
+            <div class="input-icon">
+              <span class="icon">🔒</span>
+              <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required>
+              <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">👁️</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-auth" id="loginBtn">🚀 دخول</button>
+        </form>
+
+        <form id="registerForm" onsubmit="handleRegister(event)" style="display:none; margin-top: 20px;">
+          <div class="form-group">
+            <label for="regUsername">اسم المستخدم</label>
+            <div class="input-icon">
+              <span class="icon">👤</span>
+              <input type="text" id="regUsername" placeholder="اختر اسم مستخدم" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regPassword">كلمة المرور</label>
+              <div class="input-icon">
+                <span class="icon">🔒</span>
+                <input type="password" id="regPassword" placeholder="كلمة مرور قوية" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="regConfirm">تأكيد كلمة المرور</label>
+              <div class="input-icon">
+                <span class="icon">✓</span>
+                <input type="password" id="regConfirm" placeholder="أعد كتابة كلمة المرور" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('regConfirm', this)">👁️</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regDisplayName">اسم العرض (اختياري)</label>
+            <div class="input-icon">
+              <span class="icon">🏷️</span>
+              <input type="text" id="regDisplayName" placeholder="الاسم الذي سيظهر للآخرين">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-auth">✨ إنشاء حساب</button>
+          <button type="button" class="btn-auth btn-auth-secondary" onclick="showLoginForm()">↩️ العودة لتسجيل الدخول</button>
+        </form>
+
+        <div class="auth-footer">
+          <span id="authToggleText">ليس لديك حساب؟</span>
+          <a href="#" id="authToggleLink" onclick="toggleAuthForm(event)">إنشاء حساب جديد</a>
+        </div>
+
+        <div class="auth-divider">أو</div>
+        <button class="btn-auth" onclick="demoLogin()" style="background:linear-gradient(160deg,#d8fff0,#3ddc97 55%,#1e8f66);box-shadow:0 4px 0 #12603f;">
+          🎮 تجربة اللعبة
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== GAME APP ====== -->
+  <div class="app" id="gameApp">
+    <header>
+      <div class="header-left">
+        <h1>🌿 أساطير الغابة</h1>
+        <span class="user-badge">
+          <span class="avatar" id="userAvatar">👤</span>
+          <span id="userDisplayName">اللاعب</span>
+        </span>
+      </div>
+      <div class="header-right">
+        <button class="btn-recharge" id="rechargeBtn" onclick="openRecharge()">⚡ شحن</button>
+        <div class="balance"><span class="gem">🔷</span> الرصيد: <span class="num" id="balanceVal">2,000</span></div>
+        <button class="btn-logout" onclick="logout()">🚪 خروج</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="wheel-panel">
+        <div class="status-line" id="statusLine">اختر رهانك واضغط «ابدأ الجولة»</div>
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <div class="wheel-ring">
+            <div class="wheel-svg-holder">
+              <svg id="wheelSvg" viewBox="0 0 400 400"></svg>
+            </div>
+          </div>
+          <div class="hub" id="hubBtn">
+            <div>
+              <div class="hub-label" id="hubLabel">ابدأ</div>
+              <div class="hub-count" id="hubCount"></div>
+            </div>
+          </div>
+        </div>
+        <div class="total-bet-line">إجمالي الرهان الحالي: <b id="totalBetVal">0</b> 🔷</div>
+      </section>
+
+      <section class="bet-panel">
+        <div>
+          <div class="section-title">💰 اختر قيمة الرهان</div>
+          <div class="chip-row" id="chipRow"></div>
+        </div>
+
+        <div>
+          <div class="section-title">🐾 راهن على حيوان (اضغط لإضافة الرهان)</div>
+          <div class="animals-grid" id="animalsGrid"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="startBtn">🎬 ابدأ الجولة</button>
+          <button class="btn secondary" id="clearBtn">↩️ إلغاء الرهانات</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="disclaimer">🎮 لعبة ترفيهية بعملة افتراضية «جواهر» فقط — لا صلة لها بأي أموال حقيقية ولا يمكن استبدالها بها.</footer>
+  </div>
+
+  <!-- ====== ADMIN PANEL ====== -->
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <div class="header-left">
+        <h1>🛠️ لوحة تحكم المشرف</h1>
+        <span class="user-badge">
+          <span class="avatar" id="adminAvatar">👤</span>
+          <span id="adminDisplayName">المشرف</span>
+        </span>
+      </div>
+      <div class="header-right">
+        <button class="btn-logout" onclick="logout()">🚪 خروج</button>
+      </div>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="number" id="totalPlayers">0</div>
+        <div class="label">👥 إجمالي اللاعبين</div>
+      </div>
+      <div class="stat-card">
+        <div class="number" id="totalBalance">0</div>
+        <div class="label">💰 إجمالي الرصيد</div>
+      </div>
+      <div class="stat-card">
+        <div class="number" id="adminCount">0</div>
+        <div class="label">👑 المشرفين</div>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <div class="section-title">📋 قائمة اللاعبين</div>
+        <div class="admin-actions-btn">
+          <button class="btn-add" onclick="adminAddBalance()">💰 إضافة رصيد</button>
+          <button class="btn-reset" onclick="adminResetGame()">🔄 إعادة تعيين</button>
+          <button class="btn-refresh" onclick="renderAdminPanel()">🔄 تحديث</button>
+        </div>
+      </div>
+      <table class="admin-table" id="adminTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اسم المستخدم</th>
+            <th>اسم العرض</th>
+            <th>الرصيد 🔷</th>
+            <th>الدور</th>
+            <th>تاريخ الإنشاء</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ====== RESULT OVERLAY ====== -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card">
+      <div class="big-emoji" id="resultEmoji">🦁</div>
+      <h2 id="resultName">الأسد</h2>
+      <div class="mult-tag" id="resultMultTag">×45</div>
+      <div class="payout" id="resultPayout">ربحت 0 🔷</div>
+      <button class="btn primary" id="closeResultBtn">🔁 جولة جديدة</button>
+    </div>
+  </div>
+
+  <!-- ====== RECHARGE OVERLAY ====== -->
+  <div class="recharge-overlay" id="rechargeOverlay">
+    <div class="phone">
+      <button class="close-recharge" onclick="closeRecharge()">✕</button>
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h9l-3-3M20 12h-9l3 3" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="brand-name">محفظتي</div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab-glider" id="glider"></div>
+        <div class="tab active" id="tabRecharge" onclick="showPanel('recharge')">شحن الرصيد</div>
+        <div class="tab" id="tabWithdraw" onclick="showPanel('withdraw')">سحب الرصيد</div>
+      </div>
+
+      <div class="card">
+        <div class="panel active" id="panelRecharge">
+          <div class="section-title">شحن الرصيد</div>
+          <p class="section-sub">انسخ الكود أدناه وحوّل المبلغ عبر <b>شام كاش</b>، ثم ارفع صورة التأكيد لإضافة الرصيد.</p>
+
+          <ol class="steps">
+            <li><span class="step-num"></span><span>انسخ كود شام كاش الظاهر أدناه.</span></li>
+            <li><span class="step-num"></span><span>افتح تطبيق <b>شام كاش</b> وحوّل المبلغ المطلوب إلى هذا الكود.</span></li>
+            <li><span class="step-num"></span><span>ارفع صورة تأكيد التحويل واضغط <b>"شحن"</b> لإضافة الرصيد.</span></li>
+          </ol>
+
+          <div class="code-box">
+            <div class="label">📱 كود شام كاش المراد التحويل إليه</div>
+            <div class="code-value" id="shamCode">3480fe04-5d3c-d807-fd91-e989d0617bec</div>
+            <button class="copy-btn" id="copyCodeBtn" onclick="copyShamCode()">📋 نسخ الكود</button>
+            <span class="copy-feedback" id="copyFeedback"></span>
+          </div>
+
+          <div class="field">
+            <label for="rAmount">المبلغ المراد شحنه (ل.س)</label>
+            <div class="amount-wrap">
+              <input type="number" id="rAmount" placeholder="0.00" min="0">
+              <span class="unit">ل.س</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>صورة تأكيد الدفع</label>
+            <label class="upload-box" id="rUploadBox" for="rFile">
+              <span class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4M12 4l-4 4M12 4l4 4" stroke="#B87A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="#B87A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="upload-text">
+                <span class="main" id="rUploadMain">اضغط لرفع صورة الإيصال</span>
+                <span class="sub">PNG أو JPG — بحد أقصى 5MB</span>
+              </span>
+            </label>
+            <input type="file" id="rFile" accept="image/*" onchange="fileChosen(this,'rUploadBox','rUploadMain','إيصال الدفع')">
+          </div>
+
+          <button class="btn-r btn-recharge" onclick="submitAction('recharge')">شحن</button>
+
+          <div class="notice">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 16.5h.01" stroke="#B87A1E" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#B87A1E" stroke-width="1.6"/></svg>
+            <span>تأكد من مطابقة المبلغ المحوَّل مع المبلغ المُدخل لتسريع عملية المراجعة.</span>
+          </div>
+
+          <div class="status-msg" id="rStatus">✅ تم استلام طلب الشحن، سيتم مراجعته وإضافة الرصيد قريبًا.</div>
+        </div>
+
+        <div class="panel" id="panelWithdraw">
+          <div class="section-title">سحب الرصيد</div>
+          <p class="section-sub">ارفع كود الباركود الخاص بك على <b>شام كاش</b>، وأدخل المبلغ المراد سحبه.</p>
+
+          <div class="field">
+            <label>باركود العميل</label>
+            <label class="upload-box" id="wUploadBox" for="wFile">
+              <span class="upload-icon">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="#B87A1E" stroke-width="1.8"/><path d="M8 9h1M8 15h1M11 9h1v6h-1M15 9h1v6h-1" stroke="#B87A1E" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </span>
+              <span class="upload-text">
+                <span class="main" id="wUploadMain">اضغط لرفع صورة الباركود</span>
+                <span class="sub">PNG أو JPG — بحد أقصى 5MB</span>
+              </span>
+            </label>
+            <input type="file" id="wFile" accept="image/*" onchange="fileChosen(this,'wUploadBox','wUploadMain','باركود العميل')">
+          </div>
+
+          <div class="field">
+            <label for="wAmount">المبلغ المراد سحبه (ل.س)</label>
+            <div class="amount-wrap">
+              <input type="number" id="wAmount" placeholder="0.00" min="0">
+              <span class="unit">ل.س</span>
+            </div>
+          </div>
+
+          <button class="btn-r btn-withdraw" onclick="submitAction('withdraw')">سحب</button>
+
+          <div class="notice">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2" stroke="#B87A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#B87A1E" stroke-width="1.6"/></svg>
+            <span>عادةً ما تتم عملية السحب خلال نصف ساعة من إرسال الطلب.</span>
+          </div>
+
+          <div class="status-msg" id="wStatus">✅ تم استلام طلب السحب، سيتم تحويل المبلغ خلال نصف ساعة تقريبًا.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // نظام المصادقة المتكامل مع تخزين محلي
+    // ============================================================
+
+    const AUTH_KEY = 'jungle_auth_users';
+    const SESSION_KEY = 'jungle_session';
+
+    const DEFAULT_USERS = {
+      'admin': {
+        password: 'admin123',
+        displayName: 'المشرف',
+        balance: 99999,
+        role: 'admin',
+        createdAt: new Date().toISOString()
+      },
+      'player': {
+        password: 'player123',
+        displayName: 'اللاعب',
+        balance: 2000,
+        role: 'player',
+        createdAt: new Date().toISOString()
+      }
+    };
+
+    function getUsers() {
+      try {
+        const data = localStorage.getItem(AUTH_KEY);
+        if (!data) {
+          localStorage.setItem(AUTH_KEY, JSON.stringify(DEFAULT_USERS));
+          return DEFAULT_USERS;
+        }
+        const parsed = JSON.parse(data);
+        let needsUpdate = false;
+        for (const [key, val] of Object.entries(DEFAULT_USERS)) {
+          if (!parsed[key]) {
+            parsed[key] = val;
+            needsUpdate = true;
+          }
+        }
+        if (needsUpdate) localStorage.setItem(AUTH_KEY, JSON.stringify(parsed));
+        return parsed;
+      } catch (e) {
+        localStorage.setItem(AUTH_KEY, JSON.stringify(DEFAULT_USERS));
+        return DEFAULT_USERS;
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(users));
+    }
+
+    function getSession() {
+      try {
+        const data = localStorage.getItem(SESSION_KEY);
+        return data ? JSON.parse(data) : null;
+      } catch { return null; }
+    }
+
+    function setSession(username, userData) {
+      const session = {
+        username: username,
+        displayName: userData.displayName || username,
+        role: userData.role || 'player',
+        loginTime: new Date().toISOString()
+      };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      return session;
+    }
+
+    function clearSession() {
+      localStorage.removeItem(SESSION_KEY);
+    }
+
+    function authenticate(username, password) {
+      const users = getUsers();
+      const user = users[username];
+      if (!user || user.password !== password) return null;
+      user.lastLogin = new Date().toISOString();
+      saveUsers(users);
+      return { username, ...user };
+    }
+
+    function registerUser(username, password, displayName) {
+      const users = getUsers();
+      if (users[username]) return { success: false, error: 'اسم المستخدم موجود بالفعل' };
+      if (username.length < 3) return { success: false, error: 'اسم المستخدم يجب أن يكون 3 أحرف على الأقل' };
+      if (password.length < 6) return { success: false, error: 'كلمة المرور يجب أن تكون 6 أحرف على الأقل' };
+      users[username] = {
+        password: password,
+        displayName: displayName || username,
+        balance: 500,
+        role: 'player',
+        createdAt: new Date().toISOString()
+      };
+      saveUsers(users);
+      return { success: true };
+    }
+
+    function getUserBalance(username) {
+      const users = getUsers();
+      return users[username]?.balance || 0;
+    }
+
+    function setUserBalance(username, amount) {
+      const users = getUsers();
+      if (!users[username]) return false;
+      users[username].balance = Math.max(0, amount);
+      saveUsers(users);
+      return true;
+    }
+
+    function addUserBalance(username, amount) {
+      const current = getUserBalance(username);
+      return setUserBalance(username, current + amount);
+    }
+
+    function isLoggedIn() {
+      return !!getSession();
+    }
+
+    function getCurrentUser() {
+      const session = getSession();
+      if (!session) return null;
+      const users = getUsers();
+      const userData = users[session.username];
+      if (!userData) { clearSession(); return null; }
+      return {
+        username: session.username,
+        displayName: userData.displayName || session.username,
+        balance: userData.balance || 0,
+        role: userData.role || 'player'
+      };
+    }
+
+    function isAdmin() {
+      const session = getSession();
+      if (!session) return false;
+      const users = getUsers();
+      const user = users[session.username];
+      return user?.role === 'admin';
+    }
+
+    // ============================================================
+    // دوال الواجهة
+    // ============================================================
+
+    function showError(message) {
+      const el = document.getElementById('authError');
+      el.textContent = message;
+      el.classList.add('show');
+      document.getElementById('authSuccess').classList.remove('show');
+      setTimeout(() => el.classList.remove('show'), 5000);
+    }
+
+    function showSuccess(message) {
+      const el = document.getElementById('authSuccess');
+      el.textContent = message;
+      el.classList.add('show');
+      document.getElementById('authError').classList.remove('show');
+      setTimeout(() => el.classList.remove('show'), 4000);
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function toggleAuthForm(e) {
+      e.preventDefault();
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const toggleText = document.getElementById('authToggleText');
+      const toggleLink = document.getElementById('authToggleLink');
+
+      if (loginForm.style.display !== 'none') {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+        toggleText.textContent = 'لديك حساب بالفعل؟';
+        toggleLink.textContent = 'تسجيل الدخول';
+        document.getElementById('authSubtitle').textContent = 'أنشئ حسابك وابدأ المغامرة';
+      } else {
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+        toggleText.textContent = 'ليس لديك حساب؟';
+        toggleLink.textContent = 'إنشاء حساب جديد';
+        document.getElementById('authSubtitle').textContent = 'سجل الدخول للمغامرة في الغابة';
+      }
+      document.getElementById('authError').classList.remove('show');
+      document.getElementById('authSuccess').classList.remove('show');
+    }
+
+    function showLoginForm() {
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('authToggleText').textContent = 'ليس لديك حساب؟';
+      document.getElementById('authToggleLink').textContent = 'إنشاء حساب جديد';
+      document.getElementById('authSubtitle').textContent = 'سجل الدخول للمغامرة في الغابة';
+    }
+
+    // ============================================================
+    // معالجة تسجيل الدخول والتسجيل
+    // ============================================================
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!username || !password) { showError('الرجاء ملء جميع الحقول'); return; }
+
+      const user = authenticate(username, password);
+      if (!user) { showError('اسم المستخدم أو كلمة المرور غير صحيحة'); return; }
+
+      setSession(username, user);
+      showSuccess(`مرحباً ${user.displayName || username}! جارٍ تحويلك...`);
+
+      setTimeout(() => {
+        document.getElementById('authOverlay').classList.add('hidden');
+
+        if (user.role === 'admin') {
+          document.getElementById('adminPanel').classList.add('show');
+          document.getElementById('adminDisplayName').textContent = user.displayName || username;
+          document.getElementById('adminAvatar').textContent = (user.displayName || username)[0].toUpperCase();
+          renderAdminPanel();
+        } else {
+          document.getElementById('gameApp').classList.add('show');
+          initGame(user);
+        }
+      }, 1000);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+      const displayName = document.getElementById('regDisplayName').value.trim() || username;
+
+      if (!username || !password || !confirm) { showError('الرجاء ملء جميع الحقول'); return; }
+      if (password !== confirm) { showError('كلمة المرور وتأكيدها غير متطابقين'); return; }
+
+      const result = registerUser(username, password, displayName);
+      if (!result.success) { showError(result.error); return; }
+
+      showSuccess('✅ تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+      document.getElementById('regUsername').value = '';
+      document.getElementById('regPassword').value = '';
+      document.getElementById('regConfirm').value = '';
+      document.getElementById('regDisplayName').value = '';
+      showLoginForm();
+      document.getElementById('loginUsername').value = username;
+      document.getElementById('loginPassword').focus();
+    }
+
+    // ============================================================
+    // تجربة اللعبة (رصيد 10000 - بدون سحب)
+    // ============================================================
+
+    function demoLogin() {
+      const demoUser = 'demo_' + Math.floor(Math.random() * 10000);
+      const users = getUsers();
+
+      // إنشاء مستخدم تجريبي برصيد 10000
+      users[demoUser] = {
+        password: 'demo_' + Math.random().toString(36).substr(2, 8),
+        displayName: 'تجربة',
+        balance: 10000,
+        role: 'player',
+        isDemo: true,
+        createdAt: new Date().toISOString()
+      };
+      saveUsers(users);
+
+      const user = authenticate(demoUser, users[demoUser].password);
+      if (user) {
+        setSession(demoUser, user);
+        showSuccess('🎮 مرحباً بك في وضع التجربة! رصيد: 10,000 🔷');
+        setTimeout(() => {
+          document.getElementById('authOverlay').classList.add('hidden');
+          document.getElementById('gameApp').classList.add('show');
+          // تعطيل زر الشحن للمستخدم التجريبي
+          document.getElementById('rechargeBtn').disabled = true;
+          document.getElementById('rechargeBtn').title = 'غير متاح في وضع التجربة';
+          initGame(user);
+        }, 1000);
+      }
+    }
+
+    // ============================================================
+    // تسجيل الخروج
+    // ============================================================
+
+    function logout() {
+      if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+        clearSession();
+        document.getElementById('gameApp').classList.remove('show');
+        document.getElementById('adminPanel').classList.remove('show');
+        document.getElementById('authOverlay').classList.remove('hidden');
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('rechargeBtn').disabled = false;
+        document.getElementById('rechargeBtn').title = '';
+        showLoginForm();
+      }
+    }
+
+    // ============================================================
+    // تهيئة اللعبة
+    // ============================================================
+
+    let gameInitialized = false;
+    let currentBalance = 0;
+    let currentUsername = '';
+    let isDemoUser = false;
+
+    function initGame(user) {
+      currentUsername = user.username;
+      currentBalance = user.balance || 500;
+      isDemoUser = user.isDemo || false;
+      document.getElementById('userDisplayName').textContent = user.displayName || user.username;
+      document.getElementById('userAvatar').textContent = (user.displayName || user.username)[0].toUpperCase();
+      document.getElementById('balanceVal').textContent = currentBalance.toLocaleString();
+
+      if (isDemoUser) {
+        document.getElementById('rechargeBtn').disabled = true;
+        document.getElementById('rechargeBtn').title = 'غير متاح في وضع التجربة';
+      }
+
+      if (!gameInitialized) {
+        initGameEngine();
+        gameInitialized = true;
+      } else {
+        refreshUI();
+      }
+    }
+
+    // ============================================================
+    // محرك اللعبة
+    // ============================================================
+
+    const ANIMALS = [
+      { id: 'rabbit', name: 'أرنب', emoji: '🐰', mult: 5, color: '#ff8fa3' },
+      { id: 'cat', name: 'قط', emoji: '🐱', mult: 5, color: '#b185ff' },
+      { id: 'dog', name: 'كلب', emoji: '🐶', mult: 5, color: '#ffb347' },
+      { id: 'sheep', name: 'خروف', emoji: '🐑', mult: 5, color: '#7fd8f7' },
+      { id: 'panda', name: 'باندا', emoji: '🐼', mult: 10, color: '#d8dee3' },
+      { id: 'bear', name: 'دب', emoji: '🐻', mult: 15, color: '#c17a3f' },
+      { id: 'tiger', name: 'نمر', emoji: '🐯', mult: 25, color: '#ff7043' },
+      { id: 'lion', name: 'أسد', emoji: '🦁', mult: 45, color: '#ffd23f' },
+    ];
+    const N = ANIMALS.length;
+    const SLICE = 360 / N;
+    const CHIP_VALUES = [5, 10, 100, 1000, 5000];
+
+    let bets = {};
+    let phase = 'idle';
+    let totalRotation = 0;
+    let countdownTimer = null;
+    let selectedChip = 10;
+    let audioCtx = null;
+
+    const $ = sel => document.querySelector(sel);
+    const balanceVal = $('#balanceVal');
+    const totalBetVal = $('#totalBetVal');
+    const statusLine = $('#statusLine');
+    const hubBtn = $('#hubBtn');
+    const hubLabel = $('#hubLabel');
+    const hubCount = $('#hubCount');
+    const chipRow = $('#chipRow');
+    const animalsGrid = $('#animalsGrid');
+    const startBtn = $('#startBtn');
+    const clearBtn = $('#clearBtn');
+    const wheelSvg = $('#wheelSvg');
+    const resultOverlay = $('#resultOverlay');
+    const resultEmoji = $('#resultEmoji');
+    const resultName = $('#resultName');
+    const resultMultTag = $('#resultMultTag');
+    const resultPayout = $('#resultPayout');
+    const closeResultBtn = $('#closeResultBtn');
+
+    function fmt(n) { return n.toLocaleString('en-US'); }
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function tone(freq, dur, type, gainVal, delay) {
+      if (!audioCtx) return;
+      delay = delay || 0;
+      const t0 = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t0);
+      gain.gain.setValueAtTime(0, t0);
+      gain.gain.linearRampToValueAtTime(gainVal || 0.15, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.05);
+    }
+
+    function sfxClick() { tone(520, 0.08, 'square', 0.08); }
+    function sfxTick() { tone(760, 0.09, 'square', 0.1); }
+    function sfxStart() { tone(392, 0.12, 'triangle', 0.14);
+      tone(587, 0.14, 'triangle', 0.12, 0.1); }
+
+    function sfxWin() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.35, 'triangle', 0.18, i * 0.12)); }
+
+    function sfxLose() { tone(220, 0.35, 'sawtooth', 0.1);
+      tone(180, 0.4, 'sawtooth', 0.08, 0.15); }
+
+    function polar(cx, cy, r, angleDeg) {
+      const a = (angleDeg - 90) * Math.PI / 180;
+      return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+    }
+
+    function buildWheel() {
+      const cx = 200,
+        cy = 200,
+        r = 192;
+      let svg = '';
+      ANIMALS.forEach((a, i) => {
+        const start = i * SLICE;
+        const end = (i + 1) * SLICE;
+        const p1 = polar(cx, cy, r, start);
+        const p2 = polar(cx, cy, r, end);
+        const mid = start + SLICE / 2;
+        const textPos = polar(cx, cy, r * 0.68, mid);
+        svg += `<path data-id="${a.id}" d="M ${cx} ${cy} L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} Z" fill="${a.color}" stroke="#150b2b" stroke-width="2" class="slice"/>`;
+        svg += `<text x="${textPos.x.toFixed(2)}" y="${(textPos.y-6).toFixed(2)}" font-size="30" text-anchor="middle" dominant-baseline="middle">${a.emoji}</text>`;
+        svg += `<text x="${textPos.x.toFixed(2)}" y="${(textPos.y+26).toFixed(2)}" font-size="13" font-family="Cairo, sans-serif" font-weight="700" fill="#1a1024" text-anchor="middle">×${a.mult}</text>`;
+      });
+      wheelSvg.innerHTML = svg;
+    }
+
+    function buildChips() {
+      chipRow.innerHTML = '';
+      CHIP_VALUES.forEach(v => {
+        const b = document.createElement('button');
+        b.className = 'chip' + (v === selectedChip ? ' selected' : '');
+        b.textContent = fmt(v) + ' 🔷';
+        b.addEventListener('click', () => { selectedChip = v;
+          buildChips(); });
+        chipRow.appendChild(b);
+      });
+    }
+
+    function buildAnimalCards() {
+      animalsGrid.innerHTML = '';
+      ANIMALS.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'animal-card';
+        card.dataset.id = a.id;
+        card.innerHTML = `
+          <div class="emoji">${a.emoji}</div>
+          <div class="info">
+            <div class="name">${a.name}</div>
+            <div class="mult">فرصة الفوز ×${a.mult}</div>
+          </div>
+          <div class="bet-amt" id="betamt-${a.id}">0</div>
+        `;
+        card.addEventListener('click', () => placeBet(a.id));
+        animalsGrid.appendChild(card);
+      });
+    }
+
+    function placeBet(id) {
+      if (phase !== 'idle' && phase !== 'betting') return;
+      if (currentBalance < selectedChip) {
+        flashStatus('لا يوجد رصيد كافٍ لهذا الرهان');
+        return;
+      }
+      currentBalance -= selectedChip;
+      bets[id] = (bets[id] || 0) + selectedChip;
+      setUserBalance(currentUsername, currentBalance);
+      ensureAudio();
+      sfxClick();
+      refreshUI();
+    }
+
+    function clearBets() {
+      if (phase === 'spinning') return;
+      const refund = Object.values(bets).reduce((s, v) => s + v, 0);
+      currentBalance += refund;
+      bets = {};
+      setUserBalance(currentUsername, currentBalance);
+      refreshUI();
+    }
+
+    function totalBet() { return Object.values(bets).reduce((s, v) => s + v, 0); }
+
+    function refreshUI() {
+      balanceVal.textContent = fmt(currentBalance);
+      totalBetVal.textContent = fmt(totalBet());
+      ANIMALS.forEach(a => {
+        const el = document.getElementById('betamt-' + a.id);
+        el.textContent = fmt(bets[a.id] || 0);
+        const card = animalsGrid.querySelector(`[data-id="${a.id}"]`);
+        card.classList.toggle('has-bet', !!bets[a.id]);
+      });
+    }
+
+    function flashStatus(msg) { statusLine.textContent = msg; }
+
+    startBtn.addEventListener('click', startRound);
+    hubBtn.addEventListener('click', () => { if (phase === 'idle') startRound(); });
+    clearBtn.addEventListener('click', clearBets);
+    closeResultBtn.addEventListener('click', () => {
+      resultOverlay.classList.remove('show');
+      phase = 'idle';
+      hubLabel.textContent = 'ابدأ';
+      hubCount.textContent = '';
+      startBtn.disabled = false;
+      clearBtn.disabled = false;
+      statusLine.textContent = 'اختر رهانك واضغط «ابدأ الجولة»';
+    });
+
+    function startRound() {
+      if (phase !== 'idle') return;
+      ensureAudio();
+      sfxStart();
+      phase = 'betting';
+      startBtn.disabled = true;
+      hubLabel.textContent = 'الرهان';
+      let t = 20;
+      hubCount.textContent = t;
+      statusLine.textContent = 'ضع رهاناتك الآن! العد التنازلي جارٍ...';
+      countdownTimer = setInterval(() => {
+        t -= 1;
+        hubCount.textContent = t > 0 ? t : '';
+        if (t <= 5 && t > 0) { ensureAudio();
+          sfxTick(); }
+        if (t <= 0) {
+          clearInterval(countdownTimer);
+          clearBtn.disabled = true;
+          spinWheel();
+        }
+      }, 1000);
+    }
+
+    function pickWinner() {
+      const weights = ANIMALS.map(a => 1 / a.mult);
+      const sum = weights.reduce((s, v) => s + v, 0);
+      let r = Math.random() * sum;
+      for (let i = 0; i < ANIMALS.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return i;
+      }
+      return ANIMALS.length - 1;
+    }
+
+    function spinWheel() {
+      phase = 'spinning';
+      hubLabel.textContent = '🎯';
+      hubCount.textContent = '';
+      statusLine.textContent = 'العجلة تدور... بالتوفيق! 🍀';
+
+      const winnerIdx = pickWinner();
+      const fastTurns = 9 * 360;
+      totalRotation += fastTurns;
+      wheelSvg.style.transition = 'transform 13s linear';
+      wheelSvg.style.transform = `rotate(${totalRotation}deg)`;
+
+      setTimeout(() => {
+        const center = winnerIdx * SLICE + SLICE / 2;
+        const margin = SLICE / 2 - 4;
+        const offset = (Math.random() * 2 - 1) * margin;
+        const targetMod = ((360 - (center + offset)) % 360 + 360) % 360;
+        const currentMod = ((totalRotation % 360) + 360) % 360;
+        let delta = targetMod - currentMod;
+        if (delta < 0) delta += 360;
+        const decelTurns = 3 * 360;
+        totalRotation += decelTurns + delta;
+
+        wheelSvg.style.transition = 'transform 4.6s cubic-bezier(0.12,0.85,0.32,1)';
+        wheelSvg.style.transform = `rotate(${totalRotation}deg)`;
+
+        setTimeout(() => finishRound(winnerIdx), 4700);
+      }, 13000);
+    }
+
+    function finishRound(winnerIdx) {
+      const winner = ANIMALS[winnerIdx];
+      const betOnWinner = bets[winner.id] || 0;
+      const payout = betOnWinner * winner.mult;
+      if (payout > 0) {
+        currentBalance += payout;
+        setUserBalance(currentUsername, currentBalance);
+        ensureAudio();
+        sfxWin();
+        spawnJewelConfetti();
+        resultPayout.textContent = `ربحت ${fmt(payout)} 🔷 !`;
+        resultPayout.className = 'payout win';
+        const card = animalsGrid.querySelector(`[data-id="${winner.id}"]`);
+        card.classList.add('win-flash');
+        setTimeout(() => card.classList.remove('win-flash'), 4000);
+      } else {
+        ensureAudio();
+        sfxLose();
+        resultPayout.textContent = totalBet() > 0 ? 'لم يحالفك الحظ هذه المرة، حظ أوفر!' : 'لم تراهن على الفائز';
+        resultPayout.className = 'payout lose';
+      }
+      resultEmoji.textContent = winner.emoji;
+      resultName.textContent = winner.name;
+      resultMultTag.textContent = `فرصة ×${winner.mult}`;
+      statusLine.textContent = `🏆 الفائز: ${winner.emoji} ${winner.name}`;
+      balanceVal.textContent = fmt(currentBalance);
+
+      bets = {};
+      refreshUI();
+      phase = 'result';
+      resultOverlay.classList.add('show');
+    }
+
+    function spawnJewelConfetti() {
+      const gems = ['💎', '🔷', '💠', '⭐'];
+      for (let i = 0; i < 40; i++) {
+        const el = document.createElement('div');
+        el.className = 'jewel-particle';
+        el.textContent = gems[Math.floor(Math.random() * gems.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (2.4 + Math.random() * 1.6) + 's';
+        el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+
+    function initGameEngine() {
+      buildWheel();
+      buildChips();
+      buildAnimalCards();
+      refreshUI();
+    }
+
+    // ============================================================
+    // لوحة تحكم المشرف
+    // ============================================================
+
+    function renderAdminPanel() {
+      const users = getUsers();
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '';
+
+      let totalBal = 0;
+      let playerCount = 0;
+      let adminCount = 0;
+
+      const entries = Object.entries(users);
+      entries.forEach(([username, data], index) => {
+        totalBal += data.balance || 0;
+        if (data.role === 'admin') adminCount++;
+        else playerCount++;
+
+        const tr = document.createElement('tr');
+        const roleClass = data.role === 'admin' ? 'admin' : (data.role === 'guest' ? 'guest' : 'player');
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td><strong>${username}</strong></td>
+          <td>${data.displayName || username}</td>
+          <td style="color:var(--gold-soft);font-weight:700;">${(data.balance || 0).toLocaleString()}</td>
+          <td><span class="role-badge ${roleClass}">${data.role || 'player'}</span></td>
+          <td style="font-size:0.8rem;color:var(--text-dim);">${data.createdAt ? new Date(data.createdAt).toLocaleDateString('ar-EG') : '-'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('totalPlayers').textContent = playerCount;
+      document.getElementById('totalBalance').textContent = totalBal.toLocaleString();
+      document.getElementById('adminCount').textContent = adminCount;
+    }
+
+    function adminAddBalance() {
+      const username = prompt('👤 أدخل اسم المستخدم:');
+      if (!username) return;
+      const users = getUsers();
+      if (!users[username]) {
+        alert('❌ المستخدم غير موجود');
+        return;
+      }
+      const amount = prompt('💰 أدخل المبلغ المراد إضافته:');
+      if (!amount || isNaN(amount) || Number(amount) <= 0) {
+        alert('❌ مبلغ غير صحيح');
+        return;
+      }
+      const newBalance = (users[username].balance || 0) + Number(amount);
+      users[username].balance = newBalance;
+      saveUsers(users);
+
+      alert(`✅ تم إضافة ${amount} 🔷 إلى حساب "${username}"\n📊 الرصيد الجديد: ${newBalance.toLocaleString()} 🔷`);
+      renderAdminPanel();
+    }
+
+    function adminResetGame() {
+      if (!confirm('⚠️ هل أنت متأكد من إعادة تعيين جميع بيانات اللعبة؟')) return;
+      const users = getUsers();
+      for (const [key, val] of Object.entries(users)) {
+        if (val.role !== 'admin') {
+          val.balance = 500;
+        }
+      }
+      saveUsers(users);
+      alert('🔄 تم إعادة تعيين اللعبة بنجاح!');
+      renderAdminPanel();
+    }
+
+    // ============================================================
+    // دوال الشحن
+    // ============================================================
+
+    function openRecharge() {
+      if (isDemoUser) {
+        alert('⚠️ غير متاح في وضع التجربة');
+        return;
+      }
+      document.getElementById('rechargeOverlay').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRecharge() {
+      document.getElementById('rechargeOverlay').classList.remove('show');
+      document.body.style.overflow = '';
+      document.querySelectorAll('.status-msg').forEach(el => el.classList.remove('show'));
+    }
+
+    document.getElementById('rechargeOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeRecharge();
+    });
+
+    function copyShamCode() {
+      const code = document.getElementById('shamCode').textContent;
+      const btn = document.getElementById('copyCodeBtn');
+      const feedback = document.getElementById('copyFeedback');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => {
+          feedback.textContent = '✅ تم نسخ الكود!';
+          feedback.style.color = '#4ECDC4';
+          btn.classList.add('copied');
+          btn.textContent = '✅ تم النسخ';
+          setTimeout(() => {
+            feedback.textContent = '';
+            btn.classList.remove('copied');
+            btn.innerHTML = '📋 نسخ الكود';
+          }, 3000);
+        }).catch(() => fallbackCopy(code));
+      } else {
+        fallbackCopy(code);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copyFeedback');
+        feedback.textContent = '✅ تم نسخ الكود!';
+        feedback.style.color = '#4ECDC4';
+        setTimeout(() => { feedback.textContent = ''; }, 3000);
+      } catch (err) {
+        alert('تعذر نسخ الكود، يمكنك نسخه يدوياً: ' + text);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showPanel(name) {
+      const glider = document.getElementById('glider');
+      const tabR = document.getElementById('tabRecharge');
+      const tabW = document.getElementById('tabWithdraw');
+      const panR = document.getElementById('panelRecharge');
+      const panW = document.getElementById('panelWithdraw');
+
+      if (name === 'recharge') {
+        glider.classList.remove('right');
+        tabR.classList.add('active');
+        tabW.classList.remove('active');
+        panR.classList.add('active');
+        panW.classList.remove('active');
+      } else {
+        glider.classList.add('right');
+        tabW.classList.add('active');
+        tabR.classList.remove('active');
+        panW.classList.add('active');
+        panR.classList.remove('active');
+      }
+    }
+
+    function fileChosen(input, boxId, textId, label) {
+      const box = document.getElementById(boxId);
+      const text = document.getElementById(textId);
+      if (input.files && input.files[0]) {
+        box.classList.add('has-file');
+        text.textContent = '✅ تم اختيار: ' + input.files[0].name;
+      } else {
+        box.classList.remove('has-file');
+        text.textContent = label === 'إيصال الدفع' ? 'اضغط لرفع صورة الإيصال' : 'اضغط لرفع صورة الباركود';
+      }
+    }
+
+    async function submitAction(type) {
+      const TELEGRAM_BOT_TOKEN = '8741966358:AAGfJwsnHDXArs1RuYWj_U7C_IiNqasytBk';
+      const TELEGRAM_CHAT_ID = '7292764418';
+
+      if (isDemoUser) {
+        alert('⚠️ غير متاح في وضع التجربة');
+        return;
+      }
+
+      if (type === 'recharge') {
+        const amt = document.getElementById('rAmount').value;
+        const file = document.getElementById('rFile').files[0];
+        const btn = document.querySelector('.btn-recharge');
+        const status = document.getElementById('rStatus');
+        status.classList.remove('error');
+
+        if (!amt || Number(amt) <= 0) { alert('⚠️ الرجاء إدخال مبلغ صحيح'); return; }
+        if (!file) { alert('⚠️ الرجاء رفع صورة تأكيد الدفع'); return; }
+
+        btn.disabled = true;
+        btn.textContent = '⏳ جارٍ الإرسال...';
+        const ok = await notifyTelegram('recharge', amt, file);
+        btn.disabled = false;
+        btn.textContent = 'شحن';
+
+        status.textContent = ok ?
+          '✅ تم استلام طلب الشحن وإرساله للمراجعة، سيُضاف الرصيد قريبًا.' :
+          '⚠️ تم استلام الطلب لكن تعذّر إرسال الإشعار، سيتم التحقق يدويًا.';
+        if (!ok) status.classList.add('error');
+        status.classList.add('show');
+      } else {
+        const amt = document.getElementById('wAmount').value;
+        const file = document.getElementById('wFile').files[0];
+        const btn = document.querySelector('.btn-withdraw');
+        const status = document.getElementById('wStatus');
+        status.classList.remove('error');
+
+        if (!amt || Number(amt) <= 0) { alert('⚠️ الرجاء إدخال مبلغ صحيح'); return; }
+        if (!file) { alert('⚠️ الرجاء رفع صورة الباركود'); return; }
+
+        btn.disabled = true;
+        btn.textContent = '⏳ جارٍ الإرسال...';
+        const ok = await notifyTelegram('withdraw', amt, file);
+        btn.disabled = false;
+        btn.textContent = 'سحب';
+
+        status.textContent = ok ?
+          '✅ تم استلام طلب السحب، سيتم تحويل المبلغ عبر شام كاش خلال نصف ساعة تقريبًا.' :
+          '⚠️ تم استلام الطلب لكن تعذّر إرسال الإشعار، سيتم التحقق يدويًا.';
+        if (!ok) status.classList.add('error');
+        status.classList.add('show');
+      }
+    }
+
+    async function notifyTelegram(kind, amount, file) {
+      const label = kind === 'recharge' ? 'طلب شحن جديد 💳' : 'طلب سحب جديد 💸';
+      const caption =
+        `${label}\n` +
+        `المبلغ: ${amount} ل.س\n` +
+        `المستخدم: ${currentUsername}\n` +
+        `الوقت: ${new Date().toLocaleString('ar-EG')}`;
+
+      try {
+        if (file) {
+          const formData = new FormData();
+          formData.append('chat_id', TELEGRAM_CHAT_ID);
+          formData.append('caption', caption);
+          formData.append('photo', file);
+          const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
+            method: 'POST',
+            body: formData
+          });
+          if (!res.ok) throw new Error('sendPhoto failed');
+        } else {
+          const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: caption })
+          });
+          if (!res.ok) throw new Error('sendMessage failed');
+        }
+        return true;
+      } catch (err) {
+        console.error('Telegram notify error:', err);
+        return false;
+      }
+    }
+
+    // ============================================================
+    // التحقق من الجلسة الحالية
+    // ============================================================
+
+    function checkExistingSession() {
+      const session = getSession();
+      if (session) {
+        const users = getUsers();
+        const user = users[session.username];
+        if (user) {
+          setSession(session.username, user);
+          document.getElementById('authOverlay').classList.add('hidden');
+
+          if (user.role === 'admin') {
+            document.getElementById('adminPanel').classList.add('show');
+            document.getElementById('adminDisplayName').textContent = user.displayName || session.username;
+            document.getElementById('adminAvatar').textContent = (user.displayName || session.username)[0].toUpperCase();
+            renderAdminPanel();
+          } else {
+            document.getElementById('gameApp').classList.add('show');
+            if (user.isDemo) {
+              document.getElementById('rechargeBtn').disabled = true;
+              document.getElementById('rechargeBtn').title = 'غير متاح في وضع التجربة';
+            }
+            initGame({ username: session.username, ...user });
+          }
+          return true;
+        } else {
+          clearSession();
+        }
+      }
+      return false;
+    }
+
+    // ============================================================
+    // تهيئة الصفحة
+    // ============================================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (checkExistingSession()) return;
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && document.activeElement.tagName === 'INPUT') {
+          const loginForm = document.getElementById('loginForm');
+          if (loginForm.style.display !== 'none') {
+            document.getElementById('loginBtn').click();
+          }
+        }
+      });
+
+      console.log('🌿 أساطير الغابة - نظام متكامل');
+      console.log('📋 حسابات افتراضية:');
+      console.log('  👤 admin / admin123 (مشرف)');
+      console.log('  👤 player / player123 (لاعب)');
+      console.log('  🎮 تجربة اللعبة برصيد 10,000');
+    });
+  </script>
+</body>
+</html>
